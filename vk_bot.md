@@ -1,5 +1,43 @@
 vk1.a.O9BEe52I1uH-jGc8E_XFoAgGfsqU5O478rH7tJ-dHA3lNGmSfANibTsvgeV6cPJHZWipYwFYCRuTCVY7y8yBUfwgJUB62WibeXB0-mr86ZZqW8e96bC7CZ3zFUq-ArvyzvEvKvlnXQpU7itizdnn0bCovWlQ07Z7xfGVfc2wbL2lvgQRnDOr2QfGx5le4JhUBFIpW0RYXn-gRlCAXP2faQ
 
+```python
+import os
+import random
+import vk_api
+from vk_api.longpoll import VkLongPoll, VkEventType
+from vk_api.bot_longpoll import VkBotLongPoll, VkBotEvent, VkBotEventType
+
+tok = 'vk1.a.BStI23ot7e_cdNfmovZd8JnGIC8GxUxQpN6X02wxsj2p-J9sYZ0eamDNWgsaOsNWl3lGzZnwspfzZLwGClvjlj8NMAZgGZlMBfA1i71StelO4jXVSSG4ZG-FY1H2EgqhLDHpCE6iwEylqewuFVDGSa6Y_AJ73DUtlDjvba_oZUvIQy25dIlYCY5C6WYN-8lXPQaJuj2Clf3JTURQuWYJCg'
+vk_session = vk_api.VkApi(token=tok)
+vk = vk_session.get_api()
+longpoll = VkBotLongPoll(vk_session, group_id=243047940)
+
+def send_message(peer_id1: int, text1: str) -> bool:
+    vk.messages.send(peer_id=peer_id1,
+                     message=text1,
+                     random_id=0)
+    return True
+
+print("Бот запущен")
+
+for event in longpoll.listen():
+    print(111)
+    if event.type != VkBotEventType.MESSAGE_NEW:
+        print(f"Написал ")
+        continue
+
+    msg = event.obj.message
+    user_id = msg['from_id']
+
+    text = msg.get('text', '')
+    peer_id = msg['peer_id']
+    print(peer_id)
+
+    print(f"Написал {user_id}, с текстом {text}")
+
+    send_message(peer_id,f"Вы написали1: {text}")
+```
+
 # Полное руководство: создание бота ВКонтакте для сообщества с нуля
 
 В этом руководстве мы пройдём путь от регистрации сообщества до работающего бота с полноценным кодом. Мы будем использовать Python и библиотеку `vk_api`, которая является стандартом де-факто для работы с VK API на Python. В конце вы получите готовый скрипт с обработкой команд, клавиатурой и базовой логикой.
